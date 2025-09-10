@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    body    { margin: 0px; background: #000; }
+    .crcl   { width: 80px; height: 80px; border-radius: 100%; position: relative;
+              background-image: url('https://media.geeksforgeeks.org/wp-content/cdn-uploads/gfg_200x200-min.png');
+              background-size: cover; animation: movement; }
+    @keyframes movement {
+      0% { left: 0px; top: 0px; }
+      10% { left: 600px; top: 100px; }
+      50% { left: 600px; top: 600px; }
+      100% { left: 600px; top: 200px; }
+    }
+    .details { float: right; width: 400px; height: 100vh; background-color: rgb(6,148,25);
+               color: white; text-align: center; }
+    .ground { float: left; }
+    .level { display: flex; margin: 10px; margin-top: 25px; }
+    .display_score { margin-top: 25px; }
+    button { border-radius: 25px; width: 8em; height: 3em; font-size: 20px; border: 2px solid white;
+             background: transparent; color: white; margin: 10px; cursor: pointer; }
+    button:hover { background-color: white; color: rgb(6,148,25); box-shadow: 0px 10px 20px 10px white; }
+  </style>
+</head>
+<body>
+  <div class="ground">
+    <div id="circle" onclick="count()"></div>
+  </div>
+  <div class="details">
+    <h1>Tap The Geek</h1>
+    <h3>Click on a difficulty to start the game</h3>
+    <div class="level">
+      <button onclick="easy()">EASY</button>
+      <button onclick="medium()">MEDIUM</button>
+      <button onclick="hard()">HARD</button>
+    </div>
+    <div class="display_score">
+      <h2>Score</h2>
+      <h2 id="score">0</h2>
+    </div>
+    <button onclick="restart()">RESTART</button>
+  </div>
+  <script>
+    function easy() {
+      document.getElementById('circle').style.animationDuration = '20s';
+      document.getElementById('circle').className = 'crcl';
+    }
+    function medium() {
+      document.getElementById('circle').style.animationDuration = '15s';
+      document.getElementById('circle').className = 'crcl';
+    }
+    function hard() {
+      document.getElementById('circle').style.animationDuration = '12s';
+      document.getElementById('circle').className = 'crcl';
+    }
+    let cnt = 0;
+    function count() {
+      cnt = 1 + cnt;
+      var scr = document.getElementById('score');
+      scr.innerHTML = cnt;
+    }
+    function restart() {
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>
